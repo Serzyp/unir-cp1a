@@ -3,7 +3,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl python3 python3-pytest python3-flask && \
+    apt-get install -y --no-install-recommends curl python3 python3-pytest python3-flask flake8 && \
     rm -rf /var/lib/apt/lists/*
 
 ARG WIREMOCK_VERSION=3.9.1
