@@ -25,5 +25,20 @@ pipeline {
                 }
             }
         }
+        stage('Rest') {
+            steps {
+                sh '''
+                    export FLASK_APP=app/api.py
+                    export FLASK_ENV=development
+                    flask run &
+                    java -jar /opt/wiremock/wiremock-standalone.jar --port 9090 --root-dir test/wiremock &
+
+                    sleep 5
+
+                    export PYTHONPATH=${WORKSPACE}
+                    pytest --junitxml=result-rest.xml test/rest
+                '''
+            }
+        }
     }
 }
