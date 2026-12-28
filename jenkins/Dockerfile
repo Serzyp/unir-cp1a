@@ -3,7 +3,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl python3 python3-pytest python3-flask flake8 bandit && \
+    apt-get install -y --no-install-recommends curl python3 python3-pytest python3-flask python3-coverage flake8 bandit && \
     rm -rf /var/lib/apt/lists/*
 
 ARG WIREMOCK_VERSION=3.9.1
@@ -15,5 +15,5 @@ ARG JMETER_VERSION=5.6.3
 RUN curl -fsSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz | tar -xz -C /opt && \
     mv /opt/apache-jmeter-${JMETER_VERSION} /opt/jmeter && \
     ln -s /opt/jmeter/bin/jmeter /usr/local/bin/jmeter
-    
+
 USER jenkins
