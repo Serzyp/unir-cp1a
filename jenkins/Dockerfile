@@ -11,4 +11,9 @@ RUN mkdir -p /opt/wiremock && \
     curl -fsSL -o /opt/wiremock/wiremock-standalone.jar \
       https://repo1.maven.org/maven2/org/wiremock/wiremock-standalone/${WIREMOCK_VERSION}/wiremock-standalone-${WIREMOCK_VERSION}.jar
 
+ARG JMETER_VERSION=5.6.3
+RUN curl -fsSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz | tar -xz -C /opt && \
+    mv /opt/apache-jmeter-${JMETER_VERSION} /opt/jmeter && \
+    ln -s /opt/jmeter/bin/jmeter /usr/local/bin/jmeter
+    
 USER jenkins
