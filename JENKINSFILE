@@ -62,5 +62,17 @@ pipeline {
                     ]
             }
         }
+        stage('Performance') {
+            steps {
+                sh '''
+                    export FLASK_APP=app/api.py
+                    export PYTHONPATH=${WORKSPACE}
+                    nohup flask run > flask-perf.log 2>&1 &
+                    sleep 5
+                    jmeter -n -t test/jmeter/flask.jmx -f -l flask.jtl
+                '''
+                perfReport sourceDataFiles: 'flask.jtl'
+            }
+        }
     }
 }
